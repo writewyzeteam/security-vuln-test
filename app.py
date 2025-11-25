@@ -1,5 +1,3 @@
-# Replace app.py with this version that has clearly test-only credentials
-cat > app.py << 'EOF'
 # app.py - Intentionally Vulnerable Code
 from flask import Flask, request, jsonify
 import sqlite3
@@ -39,7 +37,7 @@ def load_config():
 
 # Vulnerability 4: Hardcoded Credentials
 DATABASE_PASSWORD = "admin123"
-API_SECRET = "test_secret_12345_FAKE"  # Changed from API_KEY
+API_SECRET = "production_secret_key_12345"
 
 # Vulnerability 5: Path Traversal
 @app.route('/download')
@@ -79,4 +77,3 @@ def debug_info():
 if __name__ == '__main__':
     # Vulnerability 9: Debug mode in production
     app.run(debug=True, host='0.0.0.0')
-EOF
